@@ -1,0 +1,72 @@
+{
+  "name": "ImageKit",
+  "short_name": "ImageKit",
+  "description": "免费的在线图片处理工具集，包含滤镜、拼图、取色器等高级功能",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a1a",
+  "theme_color": "#6C5CE7",
+  "orientation": "any",
+  "categories": ["utilities", "graphics", "photography"],
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "apple touch icon"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshot-desktop.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "桌面版截图"
+    },
+    {
+      "src": "/screenshot-mobile.png",
+      "sizes": "414x896",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "移动版截图"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "滤镜功能",
+      "short_name": "滤镜",
+      "description": "打开滤镜处理工具",
+      "url": "/#filters",
+      "icons": [{ "src": "/shortcut-filter.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "拼图功能",
+      "short_name": "拼图",
+      "description": "打开图片拼图工具",
+      "url": "/#collage",
+      "icons": [{ "src": "/shortcut-collage.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "取色器功能",
+      "short_name": "取色器",
+      "description": "打开智能取色器工具",
+      "url": "/#color-picker",
+      "icons": [{ "src": "/shortcut-color.png", "sizes": "96x96" }]
+    }
+  ]
+}

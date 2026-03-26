@@ -1,0 +1,36 @@
+[build]
+  publish = "."
+  command = ""
+
+[[plugins]]
+  package = "@netlify/plugin-lighthouse"
+
+[build.environment]
+  NODE_VERSION = "18"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    X-XSS-Protection = "1; mode=block"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+    
+    # Cache Control - static assets
+    Cache-Control = '''
+      public,
+      max-age=3600,
+      s-maxage=86400,
+      stale-while-revalidate=86400,
+      stale-if-error=604800
+    '''
+
+# Functions (if needed later)
+[functions]
+  directory = "netlify/functions"

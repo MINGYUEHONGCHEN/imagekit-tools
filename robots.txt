@@ -1,0 +1,42 @@
+User-agent: *
+Allow: /
+Disallow: /private/
+Disallow: /admin/
+
+# Sitemap
+Sitemap: https://imagekit.tools/sitemap.xml
+
+# Crawl-delay: 2 seconds for all search engines
+Crawl-delay: 2
+
+# Disallow specific file types (if needed)
+Disallow: /*.json$
+Disallow: /*.xml$
+Allow: /sitemap.xml
+
+# Allow all image formats for search engines
+Allow: /*.png$
+Allow: /*.jpg$
+Allow: /*.jpeg$
+Allow: /*.gif$
+Allow: /*.webp$
+
+# Search engine-specific rules
+User-agent: Googlebot
+Allow: /
+Disallow: /private/
+
+User-agent: Baiduspider
+Allow: /
+Disallow: /private/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /private/
+
+User-agent: Slurp
+Allow: /
+Disallow: /private/
+
+# Host
+Host: https://imagekit.tools

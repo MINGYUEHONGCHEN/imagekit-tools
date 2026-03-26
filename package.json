@@ -1,0 +1,25 @@
+{
+  "name": "imagekit-picture-tools",
+  "version": "1.0.0",
+  "description": "免费的在线图片处理工具集，包含滤镜、拼图、取色器等高级功能",
+  "main": "index.html",
+  "scripts": {
+    "dev": "live-server --port=3000",
+    "build": "node build-optimize.js",
+    "predeploy": "npm run build",
+    "deploy:vercel": "vercel --prod",
+    "deploy:netlify": "netlify deploy --prod"
+  },
+  "keywords": [
+    "image-processing",
+    "picture-tools",
+    "canvas",
+    "web-app",
+    "image-editor"
+  ],
+  "author": "ImageKit Team",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}

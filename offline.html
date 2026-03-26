@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ImageKit - 离线模式</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #0a0a1a 0%, #12122a 100%);
+            color: #e8e8f0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .offline-container {
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .offline-icon {
+            font-size: 120px;
+            margin-bottom: 30px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: #6C5CE7;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: #9898b0;
+        }
+
+        .features-list {
+            text-align: left;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 30px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .features-list h3 {
+            margin-bottom: 15px;
+            color: #00cec9;
+        }
+
+        .features-list ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .features-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .features-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #00b894;
+            font-weight: bold;
+        }
+
+        .actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6C5CE7 0%, #a29bfe 100%);
+            color: white;
+            box-shadow: 0 4px 20px rgba(108, 92, 231, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(108, 92, 231, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.08);
+            color: #e8e8f0;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateY(-2px);
+        }
+
+        .network-status {
+            margin-top: 20px;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-size: 14px;
+            background: rgba(253, 203, 110, 0.1);
+            border: 1px solid rgba(253, 203, 110, 0.2);
+            color: #fdcb6e;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .reconnection-animation {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #fdcb6e;
+            animation: reconnect 1.5s infinite;
+        }
+
+        @keyframes reconnect {
+            0%, 100% { opacity: 0.3; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        footer {
+            margin-top: 40px;
+            font-size: 14px;
+            color: #5a5a70;
+        }
+
+        @media (max-width: 600px) {
+            .offline-container {
+                padding: 30px 20px;
+            }
+            
+            .actions {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="offline-container">
+        <div class="offline-icon">📡</div>
+        <h1>您已进入离线模式</h1>
+        <p>网络连接已断开，但 ImageKit 的核心功能仍然可用！</p>
+        
+        <div class="network-status">
+            <div class="reconnection-animation"></div>
+            正在尝试重新连接...
+        </div>
+        
+        <div class="features-list">
+            <h3>离线可用功能：</h3>
+            <ul>
+                <li>查看之前上传的图片</li>
+                <li>使用滤镜处理图片</li>
+                <li>创建图片拼图</li>
+                <li>使用取色器工具</li>
+                <li>查看编辑历史记录</li>
+                <li>基本图片裁剪和调整</li>
+            </ul>
+        </div>
+        
+        <div class="actions">
+            <button class="btn btn-primary" onclick="window.location.href='/'">
+                <span>🏠</span> 返回首页
+            </button>
+            <button class="btn btn-secondary" onclick="checkConnection()">
+                <span>🔄</span> 检查网络
+            </button>
+        </div>
+        
+        <footer>
+            <p>ImageKit - 您的隐私友好图片处理工具</p>
+            <p>所有处理均在本地完成，不上传任何数据</p>
+        </footer>
+    </div>
+
+    <script>
+        // 检查网络连接状态
+        function checkConnection() {
+            if (navigator.onLine) {
+                alert('网络已连接！正在刷新页面...');
+                window.location.reload();
+            } else {
+                alert('网络仍然断开，请检查网络连接。');
+            }
+        }
+
+        // 监听网络状态变化
+        window.addEventListener('online', () => {
+            setTimeout(() => {
+                window.location.reload();
+            }, 1000);
+        });
+
+        // 尝试重新连接
+        setInterval(() => {
+            if (navigator.onLine) {
+                window.location.reload();
+            }
+        }, 30000); // 每30秒检查一次
+
+        // 显示离线时长
+        const offlineTime = new Date();
+        setInterval(() => {
+            const now = new Date();
+            const diff = Math.floor((now - offlineTime) / 1000);
+            
+            const hours = Math.floor(diff / 3600);
+            const minutes = Math.floor((diff % 3600) / 60);
+            const seconds = diff % 60;
+            
+            console.log(`离线时长: ${hours}小时 ${minutes}分钟 ${seconds}秒`);
+        }, 1000);
+    </script>
+</body>
+</html>
